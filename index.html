@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Indian Income Tax Calculator for FY 2025-26">
+    <title>TaxWise | Income Tax Calculator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">₹</div>
+            <div>
+                <h2>TaxWise</h2>
+                <span>SMART TAX PLANNER</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#calculator" class="nav-link" data-page="calculator">
+                <span>▤</span> Tax Calculator
+            </a>
+            <a href="#comparison" class="nav-link" data-page="comparison">
+                <span>⇄</span> Regime Comparison
+            </a>
+            <a href="#scenarios" class="nav-link" data-page="scenarios">
+                <span>▣</span> Saved Scenarios
+            </a>
+        </nav>
+
+        <div class="nav-label admin-label">MANAGEMENT</div>
+
+        <nav class="navigation">
+            <a href="#rules" class="nav-link" data-page="rules">
+                <span>⚙</span> Tax Rules
+            </a>
+            <a href="#about" class="nav-link" data-page="about">
+                <span>ⓘ</span> About Project
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <h4>Need assistance?</h4>
+                <p>Understand your tax calculation with our guided calculator.</p>
+                <button id="helpButton">Explore Calculator →</button>
+            </div>
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                System Operational
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <button class="mobile-menu" id="mobileMenu">☰</button>
+                <span class="breadcrumb">Workspace / <strong id="pageTitle">Dashboard</strong></span>
+            </div>
+            <div class="topbar-right">
+                <span class="financial-year">FY 2025–26</span>
+                <div class="profile">
+                    <div class="avatar">U</div>
+                    <div>
+                        <strong>Guest User</strong>
+                        <small>Personal Account</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page-section active" id="dashboard">
+
+            <div class="welcome-section">
+                <div>
+                    <span class="eyebrow">FINANCIAL OVERVIEW</span>
+                    <h1>Welcome to TaxWise<span>.</span></h1>
+                    <p>Make smarter tax decisions with clear calculations and comparisons.</p>
+                </div>
+                <button class="primary-button" id="startCalculation">
+                    + New Calculation
+                </button>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-content">
+                    <span class="hero-tag">YOUR TAX PLANNING ASSISTANT</span>
+                    <h2>Understand your taxes.<br>Plan your finances better.</h2>
+                    <p>Calculate your estimated income tax and compare both tax regimes for FY 2025–26.</p>
+                    <button class="hero-button" id="heroCalculate">
+                        Calculate My Tax <span>→</span>
+                    </button>
+                </div>
+                <div class="hero-decoration">
+                    <div class="hero-circle circle-one"></div>
+                    <div class="hero-circle circle-two"></div>
+                    <div class="hero-rupee">₹</div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Your calculation summary will appear here.</p>
+                </div>
+                <span class="updated-label">FY 2025–26</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Calculations</span>
+                        <span class="stat-icon purple">▤</span>
+                    </div>
+                    <h2 id="totalCalculations">0</h2>
+                    <small>Saved scenarios</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Last Taxable Income</span>
+                        <span class="stat-icon blue">₹</span>
+                    </div>
+                    <h2 id="lastIncome">₹0</h2>
+                    <small>Latest calculation</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Last Estimated Tax</span>
+                        <span class="stat-icon green">↗</span>
+                    </div>
+                    <h2 id="lastTax">₹0</h2>
+                    <small>Latest calculation</small>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Choose what you would like to do.</p>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+                <div class="quick-card" data-go="calculator">
+                    <div class="quick-icon">₹</div>
+                    <h3>Calculate Income Tax</h3>
+                    <p>Enter your salary and deductions to estimate your tax.</p>
+                    <span>Start calculation →</span>
+                </div>
+
+                <div class="quick-card" data-go="comparison">
+                    <div class="quick-icon">⇄</div>
+                    <h3>Compare Tax Regimes</h3>
+                    <p>Compare old and new regime results using the same profile.</p>
+                    <span>Compare regimes →</span>
+                </div>
+
+                <div class="quick-card" data-go="scenarios">
+                    <div class="quick-icon">▣</div>
+                    <h3>Saved Scenarios</h3>
+                    <p>View your previously saved tax calculations.</p>
+                    <span>View scenarios →</span>
+                </div>
+            </div>
+
+            <div class="disclaimer">
+                <strong>ⓘ Educational estimate only</strong>
+                <p>This application provides an estimated tax calculation for supported resident salaried individuals. It does not file income tax returns or replace professional tax advice.</p>
+            </div>
+        </section>
+
+        <!-- CALCULATOR PAGE -->
+        <section class="page-section" id="calculator">
+
+            <div class="page-heading">
+                <span class="eyebrow">TAX CALCULATION</span>
+                <h1>Income Tax Calculator</h1>
+                <p>Provide your annual income details to calculate your estimated tax.</p>
+            </div>
+
+            <div class="form-card">
+
+                <div class="form-section">
+                    <div class="form-title">
+                        <span class="step-number">01</span>
+                        <div>
+                            <h3>Personal Information</h3>
+                            <p>Basic details for determining tax eligibility.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="residency">Residential Status</label>
+                            <select id="residency">
+                                <option value="resident">Resident Individual</option>
+                                <option value="nonresident">Non-Resident (Not Supported)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">Age Group</label>
+                            <select id="age">
+                                <option value="below60">Below 60 Years</option>
+                                <option value="60to79">60–79 Years</option>
+                                <option value="80plus">80 Years and Above</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="financialYear">Financial Year</label>
+                            <input type="text" id="financialYear" value="FY 2025–26" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assessmentYear">Assessment Year</label>
+                            <input type="text" id="assessmentYear" value="AY 2026–27" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-divider"></div>
+
+                <div class="form-section">
+                    <div class="form-title">
+                        <span class="step-number">02</span>
+                        <div>
+                            <h3>Annual Salary Details</h3>
+                            <p>Enter your annual salary amounts in Indian rupees.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="basicSalary">Basic Salary (₹)</label>
+                            <input type="number" id="basicSalary" min="0" placeholder="e.g. 600000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hra">House Rent Allowance (₹)</label>
+                            <input type="number" id="hra" min="0" placeholder="e.g. 120000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="otherAllowances">Other Allowances (₹)</label>
+                            <input type="number" id="otherAllowances" min="0" placeholder="e.g. 80000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="otherIncome">Other Salary Income (₹)</label>
+                            <input type="number" id="otherIncome" min="0" placeholder="e.g. 50000">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-divider"></div>
+
+                <div class="form-section">
+                    <div class="form-title">
+                        <span class="step-number">03</span>
+                        <div>
+                            <h3>Deductions & Exemptions</h3>
+                            <p>Enter eligible amounts supported by this prototype.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="section80c">Section 80C (₹)</label>
+                            <input type="number" id="section80c" min="0" placeholder="Maximum ₹1,50,000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="section80d">Section 80D (₹)</label>
+                            <input type="number" id="section80d" min="0" placeholder="Enter eligible amount">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hraExemption">Eligible HRA Exemption (₹)</label>
+                            <input type="number" id="hraExemption" min="0" placeholder="Old regime only">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="otherDeductions">Other Eligible Deductions (₹)</label>
+                            <input type="number" id="otherDeductions" min="0" placeholder="Enter supported amount">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-divider"></div>
+
+                <div class="form-section">
+                    <div class="form-title">
+                        <span class="step-number">04</span>
+                        <div>
+                            <h3>Select Tax Regime</h3>
+                            <p>Choose how you want to calculate your income tax.</p>
+                        </div>
+                    </div>
+
+                    <div class="regime-options">
+                        <label class="regime-option">
+                            <input type="radio" name="regime" value="new" checked>
+                            <span class="regime-box">
+                                <strong>New Regime</strong>
+                                <small>Default tax regime</small>
+                            </span>
+                        </label>
+
+                        <label class="regime-option">
+                            <input type="radio" name="regime" value="old">
+                            <span class="regime-box">
+                                <strong>Old Regime</strong>
+                                <small>With eligible deductions</small>
+                            </span>
+                        </label>
+
+                        <label class="regime-option">
+                            <input type="radio" name="regime" value="both">
+                            <span class="regime-box">
+                                <strong>Compare Both</strong>
+                                <small>Compare both estimates</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="secondary-button" id="resetForm">Reset Form</button>
+                    <button class="primary-button" id="calculateTax">Calculate Tax →</button>
+                </div>
+
+                <div id="formError" class="form-error" role="alert"></div>
+            </div>
+
+            <div class="disclaimer">
+                <strong>Important:</strong>
+                <p>Only supported salary inputs are included. Unsupported income types and complex exemptions are outside this prototype's scope.</p>
+            </div>
+        </section>
+
+        <!-- RESULTS PAGE -->
+        <section class="page-section" id="results">
+            <div class="page-heading">
+                <span class="eyebrow">CALCULATION REPORT</span>
+                <h1>Your Tax Results</h1>
+                <p>Review your estimated income tax and calculation breakdown.</p>
+            </div>
+
+            <div id="resultsContent">
+                <div class="empty-state">
+                    <h3>No calculation available</h3>
+                    <p>Complete the tax calculator form to view your results.</p>
+                    <button class="primary-button" data-go="calculator">Start Calculation</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPARISON PAGE -->
+        <section class="page-section" id="comparison">
+            <div class="page-heading">
+                <span class="eyebrow">REGIME ANALYSIS</span>
+                <h1>Tax Regime Comparison</h1>
+                <p>Compare your estimated tax under both regimes.</p>
+            </div>
+            <div id="comparisonContent">
+                <div class="empty-state">
+                    <h3>Comparison not available</h3>
+                    <p>Calculate tax using the Compare Both option first.</p>
+                    <button class="primary-button" data-go="calculator">Calculate Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SAVED SCENARIOS PAGE -->
+        <section class="page-section" id="scenarios">
+            <div class="page-heading">
+                <span class="eyebrow">YOUR HISTORY</span>
+                <h1>Saved Scenarios</h1>
+                <p>Manage your saved tax calculations.</p>
+            </div>
+            <div id="scenariosContent">
+                <div class="empty-state">
+                    <h3>No saved scenarios yet</h3>
+                    <p>Save a calculation to view it here.</p>
+                    <button class="primary-button" data-go="calculator">New Calculation</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RULES PAGE -->
+        <section class="page-section" id="rules">
+            <div class="page-heading">
+                <span class="eyebrow">CONFIGURATION</span>
+                <h1>Tax Rules & Parameters</h1>
+                <p>Reference tax slabs configured for FY 2025–26.</p>
+            </div>
+
+            <div class="form-card">
+                <h3>New Regime – Tax Slabs</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Taxable Income</th><th>Rate</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Up to ₹4,00,000</td><td>0%</td></tr>
+                            <tr><td>₹4,00,001 – ₹8,00,000</td><td>5%</td></tr>
+                            <tr><td>₹8,00,001 – ₹12,00,000</td><td>10%</td></tr>
+                            <tr><td>₹12,00,001 – ₹16,00,000</td><td>15%</td></tr>
+                            <tr><td>₹16,00,001 – ₹20,00,000</td><td>20%</td></tr>
+                            <tr><td>₹20,00,001 – ₹24,00,000</td><td>25%</td></tr>
+                            <tr><td>Above ₹24,00,000</td><td>30%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 class="table-heading">Old Regime – Standard Individual Slabs</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Taxable Income</th><th>Rate</th></tr></thead>
+                        <tbody>
+                            <tr><td>Up to ₹2,50,000*</td><td>0%</td></tr>
+                            <tr><td>Next ₹2,50,000</td><td>5%</td></tr>
+                            <tr><td>Next ₹5,00,000</td><td>20%</td></tr>
+                            <tr><td>Above ₹10,00,000</td><td>30%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="rule-note">*The old-regime basic exemption depends on the eligible age band. Rule configuration is a demonstration based on the project specification.</p>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section class="page-section" id="about">
+            <div class="page-heading">
+                <span class="eyebrow">PROJECT INFORMATION</span>
+                <h1>About TaxWise</h1>
+                <p>A Software Engineering project for transparent income tax estimation.</p>
+            </div>
+            <div class="form-card about-card">
+                <div class="about-logo">₹</div>
+                <h2>Tax Calculator System</h2>
+                <p>This project estimates income tax for resident salaried individuals in India and provides a comparison between the old and new tax regimes for FY 2025–26.</p>
+                <div class="about-details">
+                    <div><span>Project Type</span><strong>Software Engineering</strong></div>
+                    <div><span>Financial Year</span><strong>FY 2025–26</strong></div>
+                    <div><span>Assessment Year</span><strong>AY 2026–27</strong></div>
+                    <div><span>Application</span><strong>Web Based</strong></div>
+                </div>
+                <div class="disclaimer">
+                    <strong>Disclaimer</strong>
+                    <p>This is an educational planning tool. It does not file returns, submit information to the Income Tax Department, or replace professional tax advice.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <span>© 2026 TaxWise. Tax planning made transparent.</span>
+            <span>Educational Prototype · FY 2025–26</span>
+        </footer>
+
+    </main>
+</div>
+
+<!-- SCENARIO SAVE MODAL -->
+<div class="modal-overlay" id="saveModal">
+    <div class="modal">
+        <button class="modal-close" id="closeModal">×</button>
+        <span class="eyebrow">SAVE YOUR WORK</span>
+        <h2>Save Tax Scenario</h2>
+        <p>Give your calculation a name so you can find it later.</p>
+        <div class="form-group">
+            <label for="scenarioName">Scenario Name</label>
+            <input type="text" id="scenarioName" placeholder="e.g. My 2025 Tax Plan">
+        </div>
+        <button class="primary-button full-button" id="saveScenario">Save Scenario</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
